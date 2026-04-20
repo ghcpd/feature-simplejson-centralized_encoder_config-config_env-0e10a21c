@@ -1,0 +1,1599 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `b2425a8b-51e2-4043-9f32-6a56a3a688db`  
+> - **Started:** 4/20/2026, 7:39:50 AM  
+> - **Duration:** 1m 1s  
+> - **Exported:** 4/20/2026, 7:40:51 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_97612634.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_97612634.txt.**
+
+/tmp/prompt_97612634.txt
+
+<details>
+<summary>55 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: simplejson/simplejson
+7. - Local repo: /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo  (read & edit files here)
+8. - Docker container: bugbash-3b2263e1  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Trailing whitespace in pretty-printed JSON output after upgrading
+12. 
+13. Hey folks,
+14. 
+15. I just updated simplejson to the latest version and I'm noticing something weird with my JSON output. When I pretty-print JSON with indentation, there are now extra spaces at the end of lines — specifically after the commas between elements.
+16. 
+17. For example, I'm generating config files for a deployment pipeline and my downstream YAML parser is choking because the JSON files now have trailing whitespace on basically every line that has a comma. Before the upgrade, the output was clean — each line ended right after the comma, then the next line was properly indented. Now it looks like there's an invisible space character sneaking in after each comma before the newline.
+18. 
+19. I noticed it because our CI diff checker started flagging every single generated JSON file as changed even though the actual data hasn't changed at all. When I looked at the raw bytes, each line in an array or object that isn't the last element has a trailing space character (0x20) right after the comma.
+20. 
+21. This only happens when I use indentation (like `indent=4` or passing a string for indent). Compact JSON without indentation seems fine.
+22. 
+23. I'm on Python 3.11 on Ubuntu 22.04. I tried reinstalling from scratch, same result. My coworker on macOS sees the same thing so it's probably not a platform issue.
+24. 
+25. Maybe something changed in how the formatting defaults are set up? Or maybe a dependency update changed some string handling? Not sure, but it's breaking our toolchain since we rely on the JSON output being stable across versions.
+26. 
+27. Thanks!
+28. 
+29. ## Setup (if needed)
+30. ```bash
+31. docker exec bugbash-3b2263e1 bash -c "cd /repo && pip install -e ."
+32. ```
+33. 
+34. ## Testing
+35. Files are bind-mounted — edits in /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo are immediately visible
+36. in the container. No sync step is needed.
+37. ```bash
+38. docker exec bugbash-3b2263e1 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+39. ```
+40. 
+41. ## Workflow
+42. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo.
+43.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo.
+46. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+47.    docker exec bugbash-3b2263e1 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+48. 5. **Iterate** until all tests pass.
+49. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo && git diff` to output the final patch.
+50. 
+51. IMPORTANT:
+52. - Only modify files necessary to fix the bug.
+53. - Do NOT refactor or change unrelated code.
+54. - Ensure ALL existing tests still pass.
+55.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue context; now I’m tracing the pretty-print path in the encoder to find where the separator gains a trailing space.
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "item_separator|key_separator|indent|separator",
+  "path": "/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (22.4 KB). Saved to: /tmp/copilot-tool-output-1776670802621-9h1qh3.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/decoder.py:184:        # the JSON key separator is ": " or just ":".
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/tool.py:36:        json.dump(obj, outfile, sort_keys=True, indent='    ', use_decimal=True)
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/enc
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """Implementation of JSONEncoder
+2. """
+3. from __future__ import absolute_import
+4. import os
+5. import re
+6. from operator import itemgetter
+7. # Do not import Decimal directly to avoid reload issues
+8. import decimal
+9. import sys
+10. from .compat import binary_type, text_type, string_types, integer_types, PY3
+11. 
+12. 
+13. def _load_encoder_defaults():
+14.     """Load encoder defaults from project conf.py if available.
+15. 
+16.     Falls back to an empty dict when conf.py is not present (e.g. in
+17.     pip-installed packages).  Callers use ``.get()`` with hardcoded
+18.     fallbacks so the library works identically without conf.py.
+19.     """
+20.     try:
+21.         config_path = os.path.join(
+22.             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+23.             'conf.py',
+24.         )
+25.         if os.path.isfile(config_path):
+26.             namespace = {}
+27.             with open(config_path) as f:
+28.                 exec(compile(f.read(), config_path, 'exec'), namespace)
+29.             return namespace.get('ENCODER_DEFAULTS', {})
+30.     except Exception:
+31.         pass
+32.     return {}
+33. 
+34. _ENCODER_DEFAULTS = _load_encoder_defaults()
+35. 
+36. # PEP 678 add_note() is available on Python 3.11+
+37. _HAS_ADD_NOTE = sys.version_info >= (3, 11)
+38. 
+39. def _import_speedups():
+40.     try:
+41.         from . import _speedups
+42.         return (_speedups.encode_basestring_ascii,
+43.                 _speedups.encode_basestring,
+44.                 _speedups.make_encoder)
+45.     except ImportError:
+46.         return None, None, None
+47. c_encode_basestring_ascii, c_encode_basestring, c_make_encoder = (
+48.     _import_speedups())
+49. 
+50. from .decoder import PosInf
+51. from .raw_json import RawJSON
+52. 
+53. ESCAPE = re.compile(r'[\x00-\x1f\\"]')
+54. ESCAPE_ASCII = re.compile(r'([\\"]|[^\ -~])')
+55. HAS_UTF8 = re.compile(r'[\x80-\xff]')
+56. ESCAPE_DCT = {
+57.     '\\': '\\\\',
+58.     '"': '\\"',
+59.     '\b': '\\b',
+60.     '\f': '\\f',
+61.     '\n': '\\n',
+62.     '\r': '\\r',
+63.     '\t': '\\t',
+64. }
+65. for i in range(0x20):
+66.     ESCAPE_DCT.setdefault(chr(i), '\\u%04x' % (i,))
+67. del i
+68. 
+69. FLOAT_REPR = repr
+70. 
+71. # dict-like types that should be encoded as JSON objects.
+72. # frozendict is a builtin added in CPython 3.15 (PEP 814).
+73. if sys.version_info >= (3, 15):
+74.     _dict_types = (dict, frozendict)
+75. else:
+76.     _dict_types = dict
+77. 
+78. def py_encode_basestring(s, _PY3=PY3, _q=u'"'):
+79.     """Return a JSON representation of a Python string
+80. 
+81.     """
+82.     if _PY3:
+83.         if isinstance(s, bytes):
+84.             s = str(s, 'utf-8')
+85.         elif type(s) is not str:
+86.             # convert an str subclass instance to exact str
+87.             # raise a TypeError otherwise
+88.             s = str.__str__(s)
+89.     else:
+90.         if isinstance(s, str) and HAS_UTF8.search(s) is not None:
+91.             s = unicode(s, 'utf-8')
+92.         elif type(s) not in (str, unicode):
+93.             # convert an str subclass instance to exact str
+94.             # convert a unicode subclass instance to exact unicode
+95.             # raise a TypeError otherwise
+96.             if isinstance(s, str):
+97.                 s = str.__str__(s)
+98.             else:
+99.                 s = unicode.__getnewargs__(s)[0]
+100.     def replace(match):
+101.         return ESCAPE_DCT[match.group(0)]
+102.     return _q + ESCAPE.sub(replace, s) + _q
+103. 
+104. 
+105. def py_encode_basestring_ascii(s, _PY3=PY3):
+106.     """Return an ASCII-only JSON representation of a Python string
+107. 
+108.     """
+109.     if _PY3:
+110.         if isinstance(s, bytes):
+111.             s = str(s, 'utf-8')
+112.         elif type(s) is not str:
+113.             # convert an str subclass instance to exact str
+114.             # raise a TypeError otherwise
+115.             s = str.__str__(s)
+116.     else:
+117.         if isinstance(s, str) and HAS_UTF8.search(s) is not None:
+118.             s = unicode(s, 'utf-8')
+119.         elif type(s) not in (str, unicode):
+120.             # convert an str subclass instance to exact str
+121.             # convert a unicode subclass instance to exact unicode
+122.             # raise a TypeError otherwise
+123.             if isinstance(s, str):
+124.                 s = str.__str__(s)
+125.             else:
+126.                 s = unicode.__getnewargs__(s)[0]
+127.     def replace(match):
+128.         s = match.group(0)
+129.         try:
+130.             return ESCAPE_DCT[s]
+131.         except KeyError:
+132.             n = ord(s)
+133.             if n < 0x10000:
+134.                 return '\\u%04x' % (n,)
+135.             else:
+136.                 # surrogate pair
+137.                 n -= 0x10000
+138.                 s1 = 0xd800 | ((n >> 10) & 0x3ff)
+139.                 s2 = 0xdc00 | (n & 0x3ff)
+140.                 return '\\u%04x\\u%04x' % (s1, s2)
+141.     return '"' + str(ESCAPE_ASCII.sub(replace, s)) + '"'
+142. 
+143. 
+144. encode_basestring_ascii = (
+145.     c_encode_basestring_ascii or py_encode_basestring_ascii)
+146. 
+147. encode_basestring = (
+148.     c_encode_basestring or py_encode_basestring)
+149. 
+150. class JSONEncoder(object):
+151.     """Extensible JSON <http://json.org> encoder for Python data structures.
+152. 
+153.     Supports the following objects and types by default:
+154. 
+155.     +-------------------+---------------+
+156.     | Python            | JSON          |
+157.     +===================+===============+
+158.     | dict, namedtuple  | object        |
+159.     +-------------------+---------------+
+160.     | list, tuple       | array         |
+161.     +-------------------+---------------+
+162.     | str, unicode      | string        |
+163.     +-------------------+---------------+
+164.     | int, long, float  | number        |
+165.     +-------------------+---------------+
+166.     | True              | true          |
+167.     +-------------------+---------------+
+168.     | False             | false         |
+169.     +-------------------+---------------+
+170.     | None              | null          |
+171.     +-------------------+---------------+
+172. 
+173.     To extend this to recognize other objects, subclass and implement a
+174.     ``.default()`` method with another method that returns a serializable
+175.     object for ``o`` if possible, otherwise it should call the superclass
+176.     implementation (to raise ``TypeError``).
+177. 
+178.     """
+179.     item_separator = _ENCODER_DEFAULTS.get('item_separator', ', ')
+180.     key_separator = _ENCODER_DEFAULTS.get('key_separator', ': ')
+181. 
+182.     def __init__(self, skipkeys=False, ensure_ascii=True,
+183.                  check_circular=True, allow_nan=False, sort_keys=False,
+184.                  indent=None, separators=None, encoding='utf-8', default=None,
+185.                  use_decimal=True, namedtuple_as_object=True,
+186.                  tuple_as_array=True, bigint_as_string=False,
+187.                  item_sort_key=None, for_json=False, ignore_nan=False,
+188.                  int_as_string_bitcount=None, iterable_as_array=False):
+189.         """Constructor for JSONEncoder, with sensible defaults.
+190. 
+191.         If skipkeys is false, then it is a TypeError to attempt
+192.         encoding of keys that are not str, int, long, float or None.  If
+193.         skipkeys is True, such items are simply skipped.
+194. 
+195.         If ensure_ascii is true, the output is guaranteed to be str
+196.         objects with all incoming unicode characters escaped.  If
+197.         ensure_ascii is false, the output will be unicode object.
+198. 
+199.         If check_circular is true, then lists, dicts, and custom encoded
+200.         objects will be checked for circular references during encoding to
+201.         prevent an infinite recursion (which would cause an OverflowError).
+202.         Otherwise, no such check takes place.
+203. 
+204.         If allow_nan is true (default: False), then out of range float
+205.         values (nan, inf, -inf) will be serialized to
+206.         their JavaScript equivalents (NaN, Infinity, -Infinity)
+207.         instead of raising a ValueError. See
+208.         ignore_nan for ECMA-262 compliant behavior.
+209. 
+210.         If sort_keys is true, then the output of dictionaries will be
+211.         sorted by key; this is useful for regression tests to ensure
+212.         that JSON serializations can be compared on a day-to-day basis.
+213. 
+214.         If indent is a string, then JSON array elements and object members
+215.         will be pretty-printed with a newline followed by that string repeated
+216.         for each level of nesting. ``None`` (the default) selects the most compact
+217.         representation without any newlines. For backwards compatibility with
+218.         versions of simplejson earlier than 2.1.0, an integer is also accepted
+219.         and is converted to a string with that many spaces.
+220. 
+221.         If specified, separators should be an (item_separator, key_separator)
+222.         tuple.  The default is (', ', ': ') if *indent* is ``None`` and
+223.         (',', ': ') otherwise.  To get the most compact JSON representation,
+224.         you should specify (',', ':') to eliminate whitespace.
+225. 
+226.         If specified, default is a function that gets called for objects
+227.         that can't otherwise be serialized.  It should return a JSON encodable
+228.         version of the object or raise a ``TypeError``.
+229. 
+230.         If encoding is not None, then all input strings will be
+231.         transformed into unicode using that encoding prior to JSON-encoding.
+232.         The default is UTF-8.
+233. 
+234.         If use_decimal is true (default: ``True``), ``decimal.Decimal`` will
+235.         be supported directly by the encoder. For the inverse, decode JSON
+236.         with ``parse_float=decimal.Decimal``.
+237. 
+238.         If namedtuple_as_object is true (the default), objects with
+239.         ``_asdict()`` methods will be encoded as JSON objects.
+240. 
+241.         If tuple_as_array is true (the default), tuple (and subclasses) will
+242.         be encoded as JSON arrays.
+243. 
+244.         If *iterable_as_array* is true (default: ``False``),
+245.         any object not in the above table that implements ``__iter__()``
+246.         will be encoded as a JSON array.
+247. 
+248.         If bigint_as_string is true (not the default), ints 2**53 and higher
+249.         or lower than -2**53 will be encoded as strings. This is to avoid the
+250.         rounding that happens in Javascript otherwise.
+251. 
+252.         If int_as_string_bitcount is a positive number (n), then int of size
+253.         greater than or equal to 2**n or lower than or equal to -2**n will be
+254.         encoded as strings.
+255. 
+256.         If specified, item_sort_key is a callable used to sort the items in
+257.         each dictionary. This is useful if you want to sort items other than
+258.         in alphabetical order by key.
+259. 
+260.         If for_json is true (not the default), objects with a ``for_json()``
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py (lines 260-620)
+
+<details>
+<summary>361 lines</summary>
+
+```
+260.         If for_json is true (not the default), objects with a ``for_json()``
+261.         method will use the return value of that method for encoding as JSON
+262.         instead of the object.
+263. 
+264.         If *ignore_nan* is true (default: ``False``), then out of range
+265.         :class:`float` values (``nan``, ``inf``, ``-inf``) will be serialized
+266.         as ``null`` in compliance with the ECMA-262 specification. If true,
+267.         this will override *allow_nan*.
+268. 
+269.         """
+270. 
+271.         self.skipkeys = skipkeys
+272.         self.ensure_ascii = ensure_ascii
+273.         self.check_circular = check_circular
+274.         self.allow_nan = allow_nan
+275.         self.sort_keys = sort_keys
+276.         self.use_decimal = use_decimal
+277.         self.namedtuple_as_object = namedtuple_as_object
+278.         self.tuple_as_array = tuple_as_array
+279.         self.iterable_as_array = iterable_as_array
+280.         self.bigint_as_string = bigint_as_string
+281.         self.item_sort_key = item_sort_key
+282.         self.for_json = for_json
+283.         self.ignore_nan = ignore_nan
+284.         self.int_as_string_bitcount = int_as_string_bitcount
+285.         if indent is not None and not isinstance(indent, string_types):
+286.             indent = indent * ' '
+287.         self.indent = indent
+288.         if separators is not None:
+289.             self.item_separator, self.key_separator = separators
+290.         elif indent is not None:
+291.             self.item_separator = _ENCODER_DEFAULTS.get(
+292.                 'indent_item_separator', ',')
+293.         if default is not None:
+294.             self.default = default
+295.         self.encoding = encoding
+296. 
+297.     def default(self, o):
+298.         """Implement this method in a subclass such that it returns
+299.         a serializable object for ``o``, or calls the base implementation
+300.         (to raise a ``TypeError``).
+301. 
+302.         For example, to support arbitrary iterators, you could
+303.         implement default like this::
+304. 
+305.             def default(self, o):
+306.                 try:
+307.                     iterable = iter(o)
+308.                 except TypeError:
+309.                     pass
+310.                 else:
+311.                     return list(iterable)
+312.                 return JSONEncoder.default(self, o)
+313. 
+314.         """
+315.         raise TypeError('Object of type %s is not JSON serializable' %
+316.                         o.__class__.__name__)
+317. 
+318.     def encode(self, o):
+319.         """Return a JSON string representation of a Python data structure.
+320. 
+321.         >>> from simplejson import JSONEncoder
+322.         >>> JSONEncoder().encode({"foo": ["bar", "baz"]})
+323.         '{"foo": ["bar", "baz"]}'
+324. 
+325.         """
+326.         # This is for extremely simple cases and benchmarks.
+327.         if isinstance(o, binary_type):
+328.             _encoding = self.encoding
+329.             if (_encoding is not None and not (_encoding == 'utf-8')):
+330.                 o = text_type(o, _encoding)
+331.         if isinstance(o, string_types):
+332.             if self.ensure_ascii:
+333.                 return encode_basestring_ascii(o)
+334.             else:
+335.                 return encode_basestring(o)
+336.         # This doesn't pass the iterator directly to ''.join() because the
+337.         # exceptions aren't as detailed.  The list call should be roughly
+338.         # equivalent to the PySequence_Fast that ''.join() would do.
+339.         chunks = self.iterencode(o)
+340.         if not isinstance(chunks, (list, tuple)):
+341.             chunks = list(chunks)
+342.         if self.ensure_ascii:
+343.             return ''.join(chunks)
+344.         else:
+345.             return u''.join(chunks)
+346. 
+347.     def iterencode(self, o):
+348.         """Encode the given object and yield each string
+349.         representation as available.
+350. 
+351.         For example::
+352. 
+353.             for chunk in JSONEncoder().iterencode(bigobject):
+354.                 mysocket.write(chunk)
+355. 
+356.         """
+357.         if self.check_circular:
+358.             markers = {}
+359.         else:
+360.             markers = None
+361.         if self.ensure_ascii:
+362.             _encoder = encode_basestring_ascii
+363.         else:
+364.             _encoder = encode_basestring
+365.         if self.encoding != 'utf-8' and self.encoding is not None:
+366.             def _encoder(o, _orig_encoder=_encoder, _encoding=self.encoding):
+367.                 if isinstance(o, binary_type):
+368.                     o = text_type(o, _encoding)
+369.                 return _orig_encoder(o)
+370. 
+371.         def floatstr(o, allow_nan=self.allow_nan, ignore_nan=self.ignore_nan,
+372.                 _repr=FLOAT_REPR, _inf=PosInf, _neginf=-PosInf):
+373.             # Check for specials. Note that this type of test is processor
+374.             # and/or platform-specific, so do tests which don't depend on
+375.             # the internals.
+376. 
+377.             if o != o:
+378.                 text = 'NaN'
+379.             elif o == _inf:
+380.                 text = 'Infinity'
+381.             elif o == _neginf:
+382.                 text = '-Infinity'
+383.             else:
+384.                 if type(o) != float:
+385.                     # See #118, do not trust custom str/repr
+386.                     o = float(o)
+387.                 return _repr(o)
+388. 
+389.             if ignore_nan:
+390.                 text = 'null'
+391.             elif not allow_nan:
+392.                 raise ValueError(
+393.                     "Out of range float values are not JSON compliant: " +
+394.                     repr(o))
+395. 
+396.             return text
+397. 
+398.         key_memo = {}
+399.         int_as_string_bitcount = (
+400.             53 if self.bigint_as_string else self.int_as_string_bitcount)
+401.         if (c_make_encoder is not None and self.indent is None):
+402.             _iterencode = c_make_encoder(
+403.                 markers, self.default, _encoder, self.indent,
+404.                 self.key_separator, self.item_separator, self.sort_keys,
+405.                 self.skipkeys, self.allow_nan, key_memo, self.use_decimal,
+406.                 self.namedtuple_as_object, self.tuple_as_array,
+407.                 int_as_string_bitcount,
+408.                 self.item_sort_key, self.encoding, self.for_json,
+409.                 self.ignore_nan, decimal.Decimal, self.iterable_as_array)
+410.         else:
+411.             _iterencode = _make_iterencode(
+412.                 markers, self.default, _encoder, self.indent, floatstr,
+413.                 self.key_separator, self.item_separator, self.sort_keys,
+414.                 self.skipkeys, self.use_decimal,
+415.                 self.namedtuple_as_object, self.tuple_as_array,
+416.                 int_as_string_bitcount,
+417.                 self.item_sort_key, self.encoding, self.for_json,
+418.                 self.iterable_as_array, Decimal=decimal.Decimal)
+419.         try:
+420.             return _iterencode(o, 0)
+421.         finally:
+422.             key_memo.clear()
+423. 
+424. 
+425. class JSONEncoderForHTML(JSONEncoder):
+426.     """An encoder that produces JSON safe to embed in HTML.
+427. 
+428.     To embed JSON content in, say, a script tag on a web page, the
+429.     characters &, < and > should be escaped. They cannot be escaped
+430.     with the usual entities (e.g. &amp;) because they are not expanded
+431.     within <script> tags.
+432. 
+433.     This class also escapes the line separator and paragraph separator
+434.     characters U+2028 and U+2029, irrespective of the ensure_ascii setting,
+435.     as these characters are not valid in JavaScript strings (see
+436.     http://timelessrepo.com/json-isnt-a-javascript-subset).
+437.     """
+438. 
+439.     def encode(self, o):
+440.         # Override JSONEncoder.encode because it has hacks for
+441.         # performance that make things more complicated.
+442.         chunks = self.iterencode(o)
+443.         if self.ensure_ascii:
+444.             return ''.join(chunks)
+445.         else:
+446.             return u''.join(chunks)
+447. 
+448.     def iterencode(self, o):
+449.         chunks = super(JSONEncoderForHTML, self).iterencode(o)
+450.         for chunk in chunks:
+451.             chunk = chunk.replace('&', '\\u0026')
+452.             chunk = chunk.replace('<', '\\u003c')
+453.             chunk = chunk.replace('>', '\\u003e')
+454. 
+455.             if not self.ensure_ascii:
+456.                 chunk = chunk.replace(u'\u2028', '\\u2028')
+457.                 chunk = chunk.replace(u'\u2029', '\\u2029')
+458. 
+459.             yield chunk
+460. 
+461. 
+462. def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+463.         _key_separator, _item_separator, _sort_keys, _skipkeys,
+464.         _use_decimal, _namedtuple_as_object, _tuple_as_array,
+465.         _int_as_string_bitcount, _item_sort_key,
+466.         _encoding,_for_json,
+467.         _iterable_as_array,
+468.         ## HACK: hand-optimized bytecode; turn globals into locals
+469.         _PY3=PY3,
+470.         ValueError=ValueError,
+471.         string_types=string_types,
+472.         Decimal=None,
+473.         dict=dict,
+474.         _dict_types=_dict_types,
+475.         float=float,
+476.         id=id,
+477.         integer_types=integer_types,
+478.         isinstance=isinstance,
+479.         list=list,
+480.         str=str,
+481.         tuple=tuple,
+482.         iter=iter,
+483.     ):
+484.     if _use_decimal and Decimal is None:
+485.         Decimal = decimal.Decimal
+486.     if _item_sort_key and not callable(_item_sort_key):
+487.         raise TypeError("item_sort_key must be None or callable")
+488.     elif _sort_keys and not _item_sort_key:
+489.         _item_sort_key = itemgetter(0)
+490. 
+491.     if (_int_as_string_bitcount is not None and
+492.         (_int_as_string_bitcount <= 0 or
+493.          not isinstance(_int_as_string_bitcount, integer_types))):
+494.         raise TypeError("int_as_string_bitcount must be a positive integer")
+495. 
+496.     def call_method(obj, method_name):
+497.         method = getattr(obj, method_name, None)
+498.         if callable(method):
+499.             try:
+500.                 return (method(),)
+501.             except TypeError:
+502.                 pass
+503.         return None
+504. 
+505.     def _encode_int(value):
+506.         skip_quoting = (
+507.             _int_as_string_bitcount is None
+508.             or
+509.             _int_as_string_bitcount < 1
+510.         )
+511.         if type(value) not in integer_types:
+512.             # See #118, do not trust custom str/repr
+513.             value = int(value)
+514.         if (
+515.             skip_quoting or
+516.             (-1 << _int_as_string_bitcount)
+517.             < value <
+518.             (1 << _int_as_string_bitcount)
+519.         ):
+520.             return str(value)
+521.         return '"' + str(value) + '"'
+522. 
+523.     def _iterencode_list(lst, _current_indent_level):
+524.         if not lst:
+525.             yield '[]'
+526.             return
+527.         if markers is not None:
+528.             markerid = id(lst)
+529.             if markerid in markers:
+530.                 raise ValueError("Circular reference detected")
+531.             markers[markerid] = lst
+532.         buf = '['
+533.         if _indent is not None:
+534.             _current_indent_level += 1
+535.             newline_indent = '\n' + (_indent * _current_indent_level)
+536.             separator = _item_separator + newline_indent
+537.             buf += newline_indent
+538.         else:
+539.             newline_indent = None
+540.             separator = _item_separator
+541.         first = True
+542.         for i, value in enumerate(lst):
+543.             if first:
+544.                 first = False
+545.             else:
+546.                 buf = separator
+547.             try:
+548.                 if isinstance(value, string_types):
+549.                     yield buf + _encoder(value)
+550.                 elif _PY3 and isinstance(value, bytes) and _encoding is not None:
+551.                     yield buf + _encoder(value)
+552.                 elif isinstance(value, RawJSON):
+553.                     yield buf + value.encoded_json
+554.                 elif value is None:
+555.                     yield buf + 'null'
+556.                 elif value is True:
+557.                     yield buf + 'true'
+558.                 elif value is False:
+559.                     yield buf + 'false'
+560.                 elif isinstance(value, integer_types):
+561.                     yield buf + _encode_int(value)
+562.                 elif isinstance(value, float):
+563.                     yield buf + _floatstr(value)
+564.                 elif _use_decimal and isinstance(value, Decimal):
+565.                     yield buf + str(value)
+566.                 else:
+567.                     yield buf
+568.                     for_json = _for_json and call_method(value, 'for_json')
+569.                     if for_json:
+570.                         chunks = _iterencode(for_json[0], _current_indent_level)
+571.                     elif isinstance(value, list):
+572.                         chunks = _iterencode_list(value, _current_indent_level)
+573.                     else:
+574.                         _asdict = _namedtuple_as_object and call_method(value, '_asdict')
+575.                         if _asdict:
+576.                             dct = _asdict[0]
+577.                             if not isinstance(dct, dict):
+578.                                 raise TypeError("_asdict() must return a dict, not %s" % (type(dct).__name__,))
+579.                             chunks = _iterencode_dict(dct,
+580.                                                       _current_indent_level)
+581.                         elif _tuple_as_array and isinstance(value, tuple):
+582.                             chunks = _iterencode_list(value, _current_indent_level)
+583.                         elif isinstance(value, _dict_types):
+584.                             chunks = _iterencode_dict(value, _current_indent_level)
+585.                         else:
+586.                             chunks = _iterencode(value, _current_indent_level)
+587.                     for chunk in chunks:
+588.                         yield chunk
+589.             except BaseException as exc:
+590.                 if _HAS_ADD_NOTE:
+591.                     exc.add_note(
+592.                         'when serializing %s item %d'
+593.                         % (type(lst).__name__, i))
+594.                 raise
+595.         if first:
+596.             # iterable_as_array misses the fast path at the top
+597.             yield '[]'
+598.         else:
+599.             if newline_indent is not None:
+600.                 _current_indent_level -= 1
+601.                 yield '\n' + (_indent * _current_indent_level)
+602.             yield ']'
+603.         if markers is not None:
+604.             del markers[markerid]
+605. 
+606.     def _stringify_key(key):
+607.         if isinstance(key, string_types): # pragma: no cover
+608.             pass
+609.         elif _PY3 and isinstance(key, bytes) and _encoding is not None:
+610.             key = str(key, _encoding)
+611.         elif isinstance(key, float):
+612.             key = _floatstr(key)
+613.         elif key is True:
+614.             key = 'true'
+615.         elif key is False:
+616.             key = 'false'
+617.         elif key is None:
+618.             key = 'null'
+619.         elif isinstance(key, integer_types):
+620.             if type(key) not in integer_types:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "item_separator =|key_separator =|separators is not None|indent is not None|newline_indent|_make_iterencode|c_make_encoder",
+  "path": "/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>25 lines</summary>
+
+```
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:47:c_encode_basestring_ascii, c_encode_basestring, c_make_encoder = (
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:179:    item_separator = _ENCODER_DEFAULTS.get('item_separator', ', ')
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:180:    key_separator = _ENCODER_DEFAULTS.get('key_separator', ': ')
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:285:        if indent is not None and not isinstance(indent, string_types):
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:288:        if separators is not None:
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:289:            self.item_separator, self.key_separator = separators
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:290:        elif indent is not None:
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:291:            self.item_separator = _ENCODER_DEFAULTS.get(
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:401:        if (c_make_encoder is not None and self.indent is None):
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:402:            _iterencode = c_make_encoder(
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:411:            _iterencode = _make_iterencode(
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:462:def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:533:        if _indent is not None:
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:535:            newline_indent = '\n' + (_indent * _current_indent_level)
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:536:            separator = _item_separator + newline_indent
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:537:            buf += newline_indent
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:539:            newline_indent = None
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:599:            if newline_indent is not None:
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:643:        if _indent is not None:
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:645:            newline_indent = '\n' + (_indent * _current_indent_level)
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:646:            item_separator = _item_separator + newline_indent
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:647:            yield newline_indent
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:649:            newline_indent = None
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:650:            item_separator = _item_separator
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py:726:        if newline_indent is not None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/simplejson/encoder.py (lines 620-760)
+
+<details>
+<summary>141 lines</summary>
+
+```
+620.             if type(key) not in integer_types:
+621.                 # See #118, do not trust custom str/repr
+622.                 key = int(key)
+623.             key = str(key)
+624.         elif _use_decimal and isinstance(key, Decimal):
+625.             key = str(key)
+626.         elif _skipkeys:
+627.             key = None
+628.         else:
+629.             raise TypeError('keys must be str, int, float, bool or None, '
+630.                             'not %s' % key.__class__.__name__)
+631.         return key
+632. 
+633.     def _iterencode_dict(dct, _current_indent_level):
+634.         if not dct:
+635.             yield '{}'
+636.             return
+637.         if markers is not None:
+638.             markerid = id(dct)
+639.             if markerid in markers:
+640.                 raise ValueError("Circular reference detected")
+641.             markers[markerid] = dct
+642.         yield '{'
+643.         if _indent is not None:
+644.             _current_indent_level += 1
+645.             newline_indent = '\n' + (_indent * _current_indent_level)
+646.             item_separator = _item_separator + newline_indent
+647.             yield newline_indent
+648.         else:
+649.             newline_indent = None
+650.             item_separator = _item_separator
+651.         first = True
+652.         if _PY3:
+653.             iteritems = dct.items()
+654.         else:
+655.             iteritems = dct.iteritems()
+656.         if _item_sort_key:
+657.             items = []
+658.             for k, v in dct.items():
+659.                 if not isinstance(k, string_types):
+660.                     k = _stringify_key(k)
+661.                     if k is None:
+662.                         continue
+663.                 items.append((k, v))
+664.             items.sort(key=_item_sort_key)
+665.         else:
+666.             items = iteritems
+667.         for key, value in items:
+668.             if not (_item_sort_key or isinstance(key, string_types)):
+669.                 key = _stringify_key(key)
+670.                 if key is None:
+671.                     # _skipkeys must be True
+672.                     continue
+673.             if first:
+674.                 first = False
+675.             else:
+676.                 yield item_separator
+677.             yield _encoder(key)
+678.             yield _key_separator
+679.             try:
+680.                 if isinstance(value, string_types):
+681.                     yield _encoder(value)
+682.                 elif _PY3 and isinstance(value, bytes) and _encoding is not None:
+683.                     yield _encoder(value)
+684.                 elif isinstance(value, RawJSON):
+685.                     yield value.encoded_json
+686.                 elif value is None:
+687.                     yield 'null'
+688.                 elif value is True:
+689.                     yield 'true'
+690.                 elif value is False:
+691.                     yield 'false'
+692.                 elif isinstance(value, integer_types):
+693.                     yield _encode_int(value)
+694.                 elif isinstance(value, float):
+695.                     yield _floatstr(value)
+696.                 elif _use_decimal and isinstance(value, Decimal):
+697.                     yield str(value)
+698.                 else:
+699.                     for_json = _for_json and call_method(value, 'for_json')
+700.                     if for_json:
+701.                         chunks = _iterencode(for_json[0], _current_indent_level)
+702.                     elif isinstance(value, list):
+703.                         chunks = _iterencode_list(value, _current_indent_level)
+704.                     else:
+705.                         _asdict = _namedtuple_as_object and call_method(value, '_asdict')
+706.                         if _asdict:
+707.                             dct = _asdict[0]
+708.                             if not isinstance(dct, dict):
+709.                                 raise TypeError("_asdict() must return a dict, not %s" % (type(dct).__name__,))
+710.                             chunks = _iterencode_dict(dct,
+711.                                                       _current_indent_level)
+712.                         elif _tuple_as_array and isinstance(value, tuple):
+713.                             chunks = _iterencode_list(value, _current_indent_level)
+714.                         elif isinstance(value, _dict_types):
+715.                             chunks = _iterencode_dict(value, _current_indent_level)
+716.                         else:
+717.                             chunks = _iterencode(value, _current_indent_level)
+718.                     for chunk in chunks:
+719.                         yield chunk
+720.             except BaseException as exc:
+721.                 if _HAS_ADD_NOTE:
+722.                     exc.add_note(
+723.                         'when serializing %s item %r'
+724.                         % (type(dct).__name__, key))
+725.                 raise
+726.         if newline_indent is not None:
+727.             _current_indent_level -= 1
+728.             yield '\n' + (_indent * _current_indent_level)
+729.         yield '}'
+730.         if markers is not None:
+731.             del markers[markerid]
+732. 
+733.     def _iterencode(o, _current_indent_level):
+734.         if isinstance(o, string_types):
+735.             yield _encoder(o)
+736.         elif _PY3 and isinstance(o, bytes) and _encoding is not None:
+737.             yield _encoder(o)
+738.         elif isinstance(o, RawJSON):
+739.             yield o.encoded_json
+740.         elif o is None:
+741.             yield 'null'
+742.         elif o is True:
+743.             yield 'true'
+744.         elif o is False:
+745.             yield 'false'
+746.         elif isinstance(o, integer_types):
+747.             yield _encode_int(o)
+748.         elif isinstance(o, float):
+749.             yield _floatstr(o)
+750.         else:
+751.             for_json = _for_json and call_method(o, 'for_json')
+752.             if for_json:
+753.                 for chunk in _iterencode(for_json[0], _current_indent_level):
+754.                     yield chunk
+755.             elif isinstance(o, list):
+756.                 for chunk in _iterencode_list(o, _current_indent_level):
+757.                     yield chunk
+758.             else:
+759.                 _asdict = _namedtuple_as_object and call_method(o, '_asdict')
+760.                 if _asdict:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/conf.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/conf.py (lines 1-220)
+
+<details>
+<summary>200 lines</summary>
+
+```
+1. # -*- coding: utf-8 -*-
+2. #
+3. # simplejson documentation build configuration file, created by
+4. # sphinx-quickstart on Fri Sep 26 18:58:30 2008.
+5. #
+6. # This file is execfile()d with the current directory set to its containing dir.
+7. #
+8. # The contents of this file are pickled, so don't put values in the namespace
+9. # that aren't pickleable (module imports are okay, they're removed automatically).
+10. #
+11. # All configuration values have a default value; values that are commented out
+12. # serve to show the default value.
+13. 
+14. import sys, os
+15. 
+16. # If your extensions are in another directory, add it here. If the directory
+17. # is relative to the documentation root, use os.path.abspath to make it
+18. # absolute, like shown here.
+19. #sys.path.append(os.path.abspath('some/directory'))
+20. 
+21. # General configuration
+22. # ---------------------
+23. 
+24. # Add any Sphinx extension module names here, as strings. They can be extensions
+25. # coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
+26. extensions = []
+27. 
+28. # Add any paths that contain templates here, relative to this directory.
+29. templates_path = ['_templates']
+30. 
+31. # The suffix of source filenames.
+32. source_suffix = '.rst'
+33. 
+34. # The master toctree document.
+35. master_doc = 'index'
+36. 
+37. # General substitutions.
+38. project = 'simplejson'
+39. copyright = '2025, Bob Ippolito'
+40. 
+41. # The default replacements for |version| and |release|, also used in various
+42. # other places throughout the built documents.
+43. #
+44. # The short X.Y version.
+45. version = '3.20'
+46. # The full version, including alpha/beta/rc tags.
+47. release = '3.20.2'
+48. 
+49. # There are two options for replacing |today|: either, you set today to some
+50. # non-false value, then it is used:
+51. #today = ''
+52. # Else, today_fmt is used as the format for a strftime call.
+53. today_fmt = '%B %d, %Y'
+54. 
+55. # List of documents that shouldn't be included in the build.
+56. #unused_docs = []
+57. 
+58. # List of directories, relative to source directories, that shouldn't be searched
+59. # for source files.
+60. #exclude_dirs = []
+61. 
+62. # The reST default role (used for this markup: `text`) to use for all documents.
+63. #default_role = None
+64. 
+65. # If true, '()' will be appended to :func: etc. cross-reference text.
+66. #add_function_parentheses = True
+67. 
+68. # If true, the current module name will be prepended to all description
+69. # unit titles (such as .. function::).
+70. #add_module_names = True
+71. 
+72. # If true, sectionauthor and moduleauthor directives will be shown in the
+73. # output. They are ignored by default.
+74. #show_authors = False
+75. 
+76. # The name of the Pygments (syntax highlighting) style to use.
+77. pygments_style = 'sphinx'
+78. 
+79. 
+80. # Options for HTML output
+81. # -----------------------
+82. 
+83. # The style sheet to use for HTML and HTML Help pages. A file of that name
+84. # must exist either in Sphinx' static/ path, or in one of the custom paths
+85. # given in html_static_path.
+86. #html_style = 'default.css'
+87. 
+88. # The name for this set of Sphinx documents.  If None, it defaults to
+89. # "<project> v<release> documentation".
+90. #html_title = None
+91. 
+92. # A shorter title for the navigation bar.  Default is the same as html_title.
+93. #html_short_title = None
+94. 
+95. # The name of an image file (within the static path) to place at the top of
+96. # the sidebar.
+97. #html_logo = None
+98. 
+99. # The name of an image file (within the static path) to use as favicon of the
+100. # docs.  This file should be a Windows icon file (.ico) being 16x16 or 32x32
+101. # pixels large.
+102. #html_favicon = None
+103. 
+104. # Add any paths that contain custom static files (such as style sheets) here,
+105. # relative to this directory. They are copied after the builtin static files,
+106. # so a file named "default.css" will overwrite the builtin "default.css".
+107. html_static_path = ['_static']
+108. 
+109. # If not '', a 'Last updated on:' timestamp is inserted at every page bottom,
+110. # using the given strftime format.
+111. html_last_updated_fmt = '%b %d, %Y'
+112. 
+113. # If true, SmartyPants will be used to convert quotes and dashes to
+114. # typographically correct entities.
+115. #html_use_smartypants = True
+116. 
+117. # Custom sidebar templates, maps document names to template names.
+118. #html_sidebars = {}
+119. 
+120. # Additional templates that should be rendered to pages, maps page names to
+121. # template names.
+122. #html_additional_pages = {}
+123. 
+124. # If false, no module index is generated.
+125. html_use_modindex = False
+126. 
+127. # If false, no index is generated.
+128. #html_use_index = True
+129. 
+130. # If true, the index is split into individual pages for each letter.
+131. #html_split_index = False
+132. 
+133. # If true, the reST sources are included in the HTML build as _sources/<name>.
+134. #html_copy_source = True
+135. 
+136. # If true, an OpenSearch description file will be output, and all pages will
+137. # contain a <link> tag referring to it.  The value of this option must be the
+138. # base URL from which the finished HTML is served.
+139. #html_use_opensearch = ''
+140. 
+141. # If nonempty, this is the file name suffix for HTML files (e.g. ".xhtml").
+142. html_file_suffix = '.html'
+143. 
+144. # Output file base name for HTML help builder.
+145. htmlhelp_basename = 'simplejsondoc'
+146. 
+147. 
+148. # Options for LaTeX output
+149. # ------------------------
+150. 
+151. # The paper size ('letter' or 'a4').
+152. #latex_paper_size = 'letter'
+153. 
+154. # The font size ('10pt', '11pt' or '12pt').
+155. #latex_font_size = '10pt'
+156. 
+157. # Grouping the document tree into LaTeX files. List of tuples
+158. # (source start file, target name, title, author, document class [howto/manual]).
+159. latex_documents = [
+160.   ('index', 'simplejson.tex', 'simplejson Documentation',
+161.    'Bob Ippolito', 'manual'),
+162. ]
+163. 
+164. # The name of an image file (relative to this directory) to place at the top of
+165. # the title page.
+166. #latex_logo = None
+167. 
+168. # For "manual" documents, if this is true, then toplevel headings are parts,
+169. # not chapters.
+170. #latex_use_parts = False
+171. 
+172. # Additional stuff for the LaTeX preamble.
+173. #latex_preamble = ''
+174. 
+175. # Documents to append as an appendix to all manuals.
+176. #latex_appendices = []
+177. 
+178. # If false, no module index is generated.
+179. #latex_use_modindex = True
+180. 
+181. 
+182. # ---------------------
+183. # Library encoder defaults
+184. # ---------------------
+185. # These settings control the default behavior of simplejson's JSONEncoder.
+186. # They are loaded by the encoder module when available, with hardcoded
+187. # fallbacks used when this file is not present (e.g. in pip-installed packages).
+188. # Changing these values affects all new JSONEncoder instances that do not
+189. # explicitly override separators.
+190. 
+191. ENCODER_DEFAULTS = {
+192.     # Default separator between items in arrays and objects (compact mode)
+193.     'item_separator': ', ',
+194.     # Default separator between keys and values in objects
+195.     'key_separator': ': ',
+196.     # Item separator used when indent is set and separators are not explicit.
+197.     # Avoids trailing whitespace on each line of indented output.
+198.     'indent_item_separator': ', ',
+199. }
+200.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### 💬 Copilot
+
+I found the regression path: the encoder still expects pretty-printing to use `','`, but the centralized defaults in `conf.py` now feed `', '` into the indented path, which becomes comma + trailing space before each newline. I’m confirming that and then patching just that default.
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `bash`
+
+**Reproduce indent bug and run baseline tests**
+
+$ cd /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo && docker exec bugbash-3b2263e1 bash -lc "cd /repo && python3 - <<'PY'
+import simplejson
+print(repr(simplejson.dumps([1,2], indent=4)))
+PY
+python3 -m pytest simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+
+<details>
+<summary>58 lines</summary>
+
+```
+'[\n    1, \n    2\n]'
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance FAILED
+
+=================================== FAILURES ===================================
+_________________ TestDump.test_indent_unknown_type_acceptance _________________
+
+self = <simplejson.tests.test_dump.TestDump testMethod=test_indent_unknown_type_acceptance>
+
+    def test_indent_unknown_type_acceptance(self):
+        """
+        A test against the regression mentioned at `github issue 29`_.
+    
+        The indent parameter should accept any type which pretends to be
+        an instance of int or long when it comes to being multiplied by
+        strings, even if it is not actually an int or long, for
+        backwards compatibility.
+    
+        .. _github issue 29:
+           http://github.com/simplejson/simplejson/issue/29
+        """
+    
+        class AwesomeInt(object):
+            """An awesome reimplementation of integers"""
+    
+            def __init__(self, *args, **kwargs):
+                if len(args) > 0:
+                    # [construct from literals, objects, etc.]
+                    # ...
+    
+                    # Finally, if args[0] is an integer, store it
+                    if isinstance(args[0], int):
+                        self._int = args[0]
+    
+            # [various methods]
+    
+            def __mul__(self, other):
+                # [various ways to multiply AwesomeInt objects]
+                # ... finally, if the right-hand operand is not awesome enough,
+                # try to do a normal integer multiplication
+                if hasattr(self, '_int'):
+                    return self._int * other
+                else:
+                    raise NotImplementedError("To do non-awesome things with"
+                        " this object, please construct it from an integer!")
+    
+        s = json.dumps([0, 1, 2], indent=AwesomeInt(3))
+>       self.assertEqual(s, '[\n   0,\n   1,\n   2\n]')
+E       AssertionError: '[\n   0, \n   1, \n   2\n]' != '[\n   0,\n   1,\n   2\n]'
+E         [
+E       -    0, 
+E       ?      -
+E       +    0,
+E       -    1, 
+E       ?      -
+E       +    1,
+E            2
+E         ]
+
+simplejson/tests/test_dump.py:138: AssertionError
+=========================== short test summary info ============================
+FAILED simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.05s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/conf.py\n@@\n-    'indent_item_separator': ', ',\n+    'indent_item_separator': ',',\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo/conf.py
+```
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### 💬 Copilot
+
+The fix is tiny: the centralized pretty-print separator default was wrong. I’ve corrected it to the historical indented separator and am rerunning the required checks plus a direct byte-level repro.
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### ✅ `bash`
+
+**Run required tests and show final diff**
+
+$ cd /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo && docker exec bugbash-3b2263e1 bash -lc "cd /repo && python3 - <<'PY'
+import simplejson
+print(repr(simplejson.dumps([1,2], indent=4)))
+PY
+python3 -m pytest simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs && git --no-pager diff"
+
+<details>
+<summary>139 lines</summary>
+
+```
+'[\n    1,\n    2\n]'
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance PASSED
+simplejson/tests/test_indent.py::TestIndent::test_separators PASSED
+simplejson/tests/test_tool.py::TestTool::test_infile_outfile PASSED
+simplejson/tests/test_tool.py::TestTool::test_infile_stdout PASSED
+simplejson/tests/test_tool.py::TestTool::test_stdin_stdout PASSED
+
+============================== 5 passed in 0.15s ===============================
+warning: Not a git repository. Use --no-index to compare two paths outside a working tree
+usage: git diff --no-index [<options>] <path> <path>
+
+Diff output format options
+    -p, --patch           generate patch
+    -s, --no-patch        suppress diff output
+    -u                    generate patch
+    -U, --unified[=<n>]   generate diffs with <n> lines context
+    -W, --[no-]function-context
+                          generate diffs with <n> lines context
+    --raw                 generate the diff in raw format
+    --patch-with-raw      synonym for '-p --raw'
+    --patch-with-stat     synonym for '-p --stat'
+    --numstat             machine friendly --stat
+    --shortstat           output only the last line of --stat
+    -X, --dirstat[=<param1>,<param2>...]
+                          output the distribution of relative amount of changes for each sub-directory
+    --cumulative          synonym for --dirstat=cumulative
+    --dirstat-by-file[=<param1>,<param2>...]
+                          synonym for --dirstat=files,<param1>,<param2>...
+    --check               warn if changes introduce conflict markers or whitespace errors
+    --summary             condensed summary such as creations, renames and mode changes
+    --name-only           show only names of changed files
+    --name-status         show only names and status of changed files
+    --stat[=<width>[,<name-width>[,<count>]]]
+                          generate diffstat
+    --stat-width <width>  generate diffstat with a given width
+    --stat-name-width <width>
+                          generate diffstat with a given name width
+    --stat-graph-width <width>
+                          generate diffstat with a given graph width
+    --stat-count <count>  generate diffstat with limited lines
+    --[no-]compact-summary
+                          generate compact summary in diffstat
+    --binary              output a binary diff that can be applied
+    --[no-]full-index     show full pre- and post-image object names on the "index" lines
+    --[no-]color[=<when>] show colored diff
+    --ws-error-highlight <kind>
+                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff
+    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat
+    --[no-]abbrev[=<n>]   use <n> digits to display object names
+    --src-prefix <prefix> show the given source prefix instead of "a/"
+    --dst-prefix <prefix> show the given destination prefix instead of "b/"
+    --line-prefix <prefix>
+                          prepend an additional prefix to every line of output
+    --no-prefix           do not show any source or destination prefix
+    --default-prefix      use default prefixes a/ and b/
+    --inter-hunk-context <n>
+                          show context between diff hunks up to the specified number of lines
+    --output-indicator-new <char>
+                          specify the character to indicate a new line instead of '+'
+    --output-indicator-old <char>
+                          specify the character to indicate an old line instead of '-'
+    --output-indicator-context <char>
+                          specify the character to indicate a context instead of ' '
+
+Diff rename options
+    -B, --break-rewrites[=<n>[/<m>]]
+                          break complete rewrite changes into pairs of delete and create
+    -M, --find-renames[=<n>]
+                          detect renames
+    -D, --irreversible-delete
+                          omit the preimage for deletes
+    -C, --find-copies[=<n>]
+                          detect copies
+    --[no-]find-copies-harder
+                          use unmodified files as source to find copies
+    --no-renames          disable rename detection
+    --[no-]rename-empty   use empty blobs as rename source
+    --[no-]follow         continue listing the history of a file beyond renames
+    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit
+
+Diff algorithm options
+    --minimal             produce the smallest possible diff
+    -w, --ignore-all-space
+                          ignore whitespace when comparing lines
+    -b, --ignore-space-change
+                          ignore changes in amount of whitespace
+    --ignore-space-at-eol ignore changes in whitespace at EOL
+    --ignore-cr-at-eol    ignore carrier-return at the end of line
+    --ignore-blank-lines  ignore changes whose lines are all blank
+    -I, --[no-]ignore-matching-lines <regex>
+                          ignore changes whose all lines match <regex>
+    --[no-]indent-heuristic
+                          heuristic to shift diff hunk boundaries for easy reading
+    --patience            generate diff using the "patience diff" algorithm
+    --histogram           generate diff using the "histogram diff" algorithm
+    --diff-algorithm <algorithm>
+                          choose a diff algorithm
+    --anchored <text>     generate diff using the "anchored diff" algorithm
+    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words
+    --word-diff-regex <regex>
+                          use <regex> to decide what a word is
+    --color-words[=<regex>]
+                          equivalent to --word-diff=color --word-diff-regex=<regex>
+    --[no-]color-moved[=<mode>]
+                          moved lines of code are colored differently
+    --[no-]color-moved-ws <mode>
+                          how white spaces are ignored in --color-moved
+
+Other diff options
+    --[no-]relative[=<prefix>]
+                          when run from subdir, exclude changes outside and show relative paths
+    -a, --[no-]text       treat all files as text
+    -R                    swap two inputs, reverse the diff
+    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise
+    --[no-]quiet          disable all output of the program
+    --[no-]ext-diff       allow an external diff helper to be executed
+    --[no-]textconv       run external text conversion filters when comparing binary files
+    --ignore-submodules[=<when>]
+                          ignore changes to submodules in the diff generation
+    --submodule[=<format>]
+                          specify how differences in submodules are shown
+    --ita-invisible-in-index
+                          hide 'git add -N' entries from the index
+    --ita-visible-in-index
+                          treat 'git add -N' entries as real in the index
+    -S <string>           look for differences that change the number of occurrences of the specified string
+    -G <regex>            look for differences that change the number of occurrences of the specified regex
+    --pickaxe-all         show all changes in the changeset with -S or -G
+    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression
+    -O <file>             control the order in which files appear in the output
+    --rotate-to <path>    show the change in the specified path first
+    --skip-to <path>      skip the output to the specified path
+    --find-object <object-id>
+                          look for differences that change the number of occurrences of the specified object
+    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]
+                          select files by diff type
+    --output <file>       output to a specific file
+<exited with exit code 129>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### 💬 Copilot
+
+The code change is good; the only loose end was that `/repo` inside the container isn’t a git checkout, so I’m pulling the final patch from the host repo path directly.
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### ✅ `bash`
+
+**Show final patch from host repo**
+
+$ cd /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_gpt-5.4_rnlznuip/repo && git --no-pager diff -- conf.py
+
+<details>
+<summary>12 lines</summary>
+
+```diff
+diff --git a/conf.py b/conf.py
+index b082d05..2121682 100644
+--- a/conf.py
++++ b/conf.py
+@@ -195,5 +195,5 @@ ENCODER_DEFAULTS = {
+     'key_separator': ': ',
+     # Item separator used when indent is set and separators are not explicit.
+     # Avoids trailing whitespace on each line of indented output.
+-    'indent_item_separator': ', ',
++    'indent_item_separator': ',',
+ }
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### 💬 Copilot
+
+Fixed the regression by restoring the indented default item separator to `','` in `conf.py`, so pretty-printed JSON no longer emits a trailing space before each newline.
+
+**Root cause:** the centralized encoder defaults had `indent_item_separator` set to `', '`. In the indented encoder path that separator is concatenated with `\n...indent`, which produced lines ending in `", "` instead of just `","`.
+
+```diff
+diff --git a/conf.py b/conf.py
+index b082d05..2121682 100644
+--- a/conf.py
++++ b/conf.py
+@@ -195,5 +195,5 @@ ENCODER_DEFAULTS = {
+     'key_separator': ': ',
+     # Item separator used when indent is set and separators are not explicit.
+     # Avoids trailing whitespace on each line of indented output.
+-    'indent_item_separator': ', ',
++    'indent_item_separator': ',',
+ }
+```
+
+The required pytest command now passes, and `simplejson.dumps([1, 2], indent=4)` produces `'[\n    1,\n    2\n]'` again.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
