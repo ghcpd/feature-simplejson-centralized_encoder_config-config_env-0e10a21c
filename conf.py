@@ -195,5 +195,5 @@ ENCODER_DEFAULTS = {
     'key_separator': ': ',
     # Item separator used when indent is set and separators are not explicit.
     # Avoids trailing whitespace on each line of indented output.
-    'indent_item_separator': ', ',
+    'indent_item_separator': ',',
 }

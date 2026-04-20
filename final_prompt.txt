@@ -1,0 +1,54 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: simplejson/simplejson
+- Local repo: /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_goldeneye_oiok0adh/repo  (read & edit files here)
+- Docker container: bugbash-6baf7d97  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Trailing whitespace in pretty-printed JSON output after upgrading
+
+Hey folks,
+
+I just updated simplejson to the latest version and I'm noticing something weird with my JSON output. When I pretty-print JSON with indentation, there are now extra spaces at the end of lines — specifically after the commas between elements.
+
+For example, I'm generating config files for a deployment pipeline and my downstream YAML parser is choking because the JSON files now have trailing whitespace on basically every line that has a comma. Before the upgrade, the output was clean — each line ended right after the comma, then the next line was properly indented. Now it looks like there's an invisible space character sneaking in after each comma before the newline.
+
+I noticed it because our CI diff checker started flagging every single generated JSON file as changed even though the actual data hasn't changed at all. When I looked at the raw bytes, each line in an array or object that isn't the last element has a trailing space character (0x20) right after the comma.
+
+This only happens when I use indentation (like `indent=4` or passing a string for indent). Compact JSON without indentation seems fine.
+
+I'm on Python 3.11 on Ubuntu 22.04. I tried reinstalling from scratch, same result. My coworker on macOS sees the same thing so it's probably not a platform issue.
+
+Maybe something changed in how the formatting defaults are set up? Or maybe a dependency update changed some string handling? Not sure, but it's breaking our toolchain since we rely on the JSON output being stable across versions.
+
+Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-6baf7d97 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_goldeneye_oiok0adh/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-6baf7d97 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_goldeneye_oiok0adh/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_goldeneye_oiok0adh/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-6baf7d97 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_goldeneye_oiok0adh/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
