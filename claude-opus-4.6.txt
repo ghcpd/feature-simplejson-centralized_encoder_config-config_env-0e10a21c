@@ -1,0 +1,858 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `4613fb30-ebe5-4072-a78f-65d46e20032e`  
+> - **Started:** 4/20/2026, 7:39:50 AM  
+> - **Duration:** 1m 2s  
+> - **Exported:** 4/20/2026, 7:40:53 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_1d7c58a8.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_1d7c58a8.txt.**
+
+/tmp/prompt_1d7c58a8.txt
+
+<details>
+<summary>55 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: simplejson/simplejson
+7. - Local repo: /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo  (read & edit files here)
+8. - Docker container: bugbash-d41ed832  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Trailing whitespace in pretty-printed JSON output after upgrading
+12. 
+13. Hey folks,
+14. 
+15. I just updated simplejson to the latest version and I'm noticing something weird with my JSON output. When I pretty-print JSON with indentation, there are now extra spaces at the end of lines — specifically after the commas between elements.
+16. 
+17. For example, I'm generating config files for a deployment pipeline and my downstream YAML parser is choking because the JSON files now have trailing whitespace on basically every line that has a comma. Before the upgrade, the output was clean — each line ended right after the comma, then the next line was properly indented. Now it looks like there's an invisible space character sneaking in after each comma before the newline.
+18. 
+19. I noticed it because our CI diff checker started flagging every single generated JSON file as changed even though the actual data hasn't changed at all. When I looked at the raw bytes, each line in an array or object that isn't the last element has a trailing space character (0x20) right after the comma.
+20. 
+21. This only happens when I use indentation (like `indent=4` or passing a string for indent). Compact JSON without indentation seems fine.
+22. 
+23. I'm on Python 3.11 on Ubuntu 22.04. I tried reinstalling from scratch, same result. My coworker on macOS sees the same thing so it's probably not a platform issue.
+24. 
+25. Maybe something changed in how the formatting defaults are set up? Or maybe a dependency update changed some string handling? Not sure, but it's breaking our toolchain since we rely on the JSON output being stable across versions.
+26. 
+27. Thanks!
+28. 
+29. ## Setup (if needed)
+30. ```bash
+31. docker exec bugbash-d41ed832 bash -c "cd /repo && pip install -e ."
+32. ```
+33. 
+34. ## Testing
+35. Files are bind-mounted — edits in /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo are immediately visible
+36. in the container. No sync step is needed.
+37. ```bash
+38. docker exec bugbash-d41ed832 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+39. ```
+40. 
+41. ## Workflow
+42. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo.
+43.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo.
+46. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+47.    docker exec bugbash-d41ed832 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+48. 5. **Iterate** until all tests pass.
+49. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo && git diff` to output the final patch.
+50. 
+51. IMPORTANT:
+52. - Only modify files necessary to fix the bug.
+53. - Do NOT refactor or change unrelated code.
+54. - Ensure ALL existing tests still pass.
+55.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson
+
+<details>
+<summary>13 lines</summary>
+
+```
+__init__.py
+_speedups.c
+_speedups.cpython-311-x86_64-linux-gnu.so
+_speedups_scan.h
+compat.py
+decoder.py
+encoder.py
+errors.py
+ordered_dict.py
+raw_json.py
+scanner.py
+tests
+tool.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson/encoder.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson/encoder.py
+
+```
+File too large to read at once (30.8 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson/encoder.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson/encoder.py (lines 1-80)
+
+<details>
+<summary>80 lines</summary>
+
+```
+1. """Implementation of JSONEncoder
+2. """
+3. from __future__ import absolute_import
+4. import os
+5. import re
+6. from operator import itemgetter
+7. # Do not import Decimal directly to avoid reload issues
+8. import decimal
+9. import sys
+10. from .compat import binary_type, text_type, string_types, integer_types, PY3
+11. 
+12. 
+13. def _load_encoder_defaults():
+14.     """Load encoder defaults from project conf.py if available.
+15. 
+16.     Falls back to an empty dict when conf.py is not present (e.g. in
+17.     pip-installed packages).  Callers use ``.get()`` with hardcoded
+18.     fallbacks so the library works identically without conf.py.
+19.     """
+20.     try:
+21.         config_path = os.path.join(
+22.             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+23.             'conf.py',
+24.         )
+25.         if os.path.isfile(config_path):
+26.             namespace = {}
+27.             with open(config_path) as f:
+28.                 exec(compile(f.read(), config_path, 'exec'), namespace)
+29.             return namespace.get('ENCODER_DEFAULTS', {})
+30.     except Exception:
+31.         pass
+32.     return {}
+33. 
+34. _ENCODER_DEFAULTS = _load_encoder_defaults()
+35. 
+36. # PEP 678 add_note() is available on Python 3.11+
+37. _HAS_ADD_NOTE = sys.version_info >= (3, 11)
+38. 
+39. def _import_speedups():
+40.     try:
+41.         from . import _speedups
+42.         return (_speedups.encode_basestring_ascii,
+43.                 _speedups.encode_basestring,
+44.                 _speedups.make_encoder)
+45.     except ImportError:
+46.         return None, None, None
+47. c_encode_basestring_ascii, c_encode_basestring, c_make_encoder = (
+48.     _import_speedups())
+49. 
+50. from .decoder import PosInf
+51. from .raw_json import RawJSON
+52. 
+53. ESCAPE = re.compile(r'[\x00-\x1f\\"]')
+54. ESCAPE_ASCII = re.compile(r'([\\"]|[^\ -~])')
+55. HAS_UTF8 = re.compile(r'[\x80-\xff]')
+56. ESCAPE_DCT = {
+57.     '\\': '\\\\',
+58.     '"': '\\"',
+59.     '\b': '\\b',
+60.     '\f': '\\f',
+61.     '\n': '\\n',
+62.     '\r': '\\r',
+63.     '\t': '\\t',
+64. }
+65. for i in range(0x20):
+66.     ESCAPE_DCT.setdefault(chr(i), '\\u%04x' % (i,))
+67. del i
+68. 
+69. FLOAT_REPR = repr
+70. 
+71. # dict-like types that should be encoded as JSON objects.
+72. # frozendict is a builtin added in CPython 3.15 (PEP 814).
+73. if sys.version_info >= (3, 15):
+74.     _dict_types = (dict, frozendict)
+75. else:
+76.     _dict_types = dict
+77. 
+78. def py_encode_basestring(s, _PY3=PY3, _q=u'"'):
+79.     """Return a JSON representation of a Python string
+80.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson/encoder.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson/encoder.py (lines 80-200)
+
+<details>
+<summary>121 lines</summary>
+
+```
+80. 
+81.     """
+82.     if _PY3:
+83.         if isinstance(s, bytes):
+84.             s = str(s, 'utf-8')
+85.         elif type(s) is not str:
+86.             # convert an str subclass instance to exact str
+87.             # raise a TypeError otherwise
+88.             s = str.__str__(s)
+89.     else:
+90.         if isinstance(s, str) and HAS_UTF8.search(s) is not None:
+91.             s = unicode(s, 'utf-8')
+92.         elif type(s) not in (str, unicode):
+93.             # convert an str subclass instance to exact str
+94.             # convert a unicode subclass instance to exact unicode
+95.             # raise a TypeError otherwise
+96.             if isinstance(s, str):
+97.                 s = str.__str__(s)
+98.             else:
+99.                 s = unicode.__getnewargs__(s)[0]
+100.     def replace(match):
+101.         return ESCAPE_DCT[match.group(0)]
+102.     return _q + ESCAPE.sub(replace, s) + _q
+103. 
+104. 
+105. def py_encode_basestring_ascii(s, _PY3=PY3):
+106.     """Return an ASCII-only JSON representation of a Python string
+107. 
+108.     """
+109.     if _PY3:
+110.         if isinstance(s, bytes):
+111.             s = str(s, 'utf-8')
+112.         elif type(s) is not str:
+113.             # convert an str subclass instance to exact str
+114.             # raise a TypeError otherwise
+115.             s = str.__str__(s)
+116.     else:
+117.         if isinstance(s, str) and HAS_UTF8.search(s) is not None:
+118.             s = unicode(s, 'utf-8')
+119.         elif type(s) not in (str, unicode):
+120.             # convert an str subclass instance to exact str
+121.             # convert a unicode subclass instance to exact unicode
+122.             # raise a TypeError otherwise
+123.             if isinstance(s, str):
+124.                 s = str.__str__(s)
+125.             else:
+126.                 s = unicode.__getnewargs__(s)[0]
+127.     def replace(match):
+128.         s = match.group(0)
+129.         try:
+130.             return ESCAPE_DCT[s]
+131.         except KeyError:
+132.             n = ord(s)
+133.             if n < 0x10000:
+134.                 return '\\u%04x' % (n,)
+135.             else:
+136.                 # surrogate pair
+137.                 n -= 0x10000
+138.                 s1 = 0xd800 | ((n >> 10) & 0x3ff)
+139.                 s2 = 0xdc00 | (n & 0x3ff)
+140.                 return '\\u%04x\\u%04x' % (s1, s2)
+141.     return '"' + str(ESCAPE_ASCII.sub(replace, s)) + '"'
+142. 
+143. 
+144. encode_basestring_ascii = (
+145.     c_encode_basestring_ascii or py_encode_basestring_ascii)
+146. 
+147. encode_basestring = (
+148.     c_encode_basestring or py_encode_basestring)
+149. 
+150. class JSONEncoder(object):
+151.     """Extensible JSON <http://json.org> encoder for Python data structures.
+152. 
+153.     Supports the following objects and types by default:
+154. 
+155.     +-------------------+---------------+
+156.     | Python            | JSON          |
+157.     +===================+===============+
+158.     | dict, namedtuple  | object        |
+159.     +-------------------+---------------+
+160.     | list, tuple       | array         |
+161.     +-------------------+---------------+
+162.     | str, unicode      | string        |
+163.     +-------------------+---------------+
+164.     | int, long, float  | number        |
+165.     +-------------------+---------------+
+166.     | True              | true          |
+167.     +-------------------+---------------+
+168.     | False             | false         |
+169.     +-------------------+---------------+
+170.     | None              | null          |
+171.     +-------------------+---------------+
+172. 
+173.     To extend this to recognize other objects, subclass and implement a
+174.     ``.default()`` method with another method that returns a serializable
+175.     object for ``o`` if possible, otherwise it should call the superclass
+176.     implementation (to raise ``TypeError``).
+177. 
+178.     """
+179.     item_separator = _ENCODER_DEFAULTS.get('item_separator', ', ')
+180.     key_separator = _ENCODER_DEFAULTS.get('key_separator', ': ')
+181. 
+182.     def __init__(self, skipkeys=False, ensure_ascii=True,
+183.                  check_circular=True, allow_nan=False, sort_keys=False,
+184.                  indent=None, separators=None, encoding='utf-8', default=None,
+185.                  use_decimal=True, namedtuple_as_object=True,
+186.                  tuple_as_array=True, bigint_as_string=False,
+187.                  item_sort_key=None, for_json=False, ignore_nan=False,
+188.                  int_as_string_bitcount=None, iterable_as_array=False):
+189.         """Constructor for JSONEncoder, with sensible defaults.
+190. 
+191.         If skipkeys is false, then it is a TypeError to attempt
+192.         encoding of keys that are not str, int, long, float or None.  If
+193.         skipkeys is True, such items are simply skipped.
+194. 
+195.         If ensure_ascii is true, the output is guaranteed to be str
+196.         objects with all incoming unicode characters escaped.  If
+197.         ensure_ascii is false, the output will be unicode object.
+198. 
+199.         If check_circular is true, then lists, dicts, and custom encoded
+200.         objects will be checked for circular references during encoding to
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/conf.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/conf.py
+
+<details>
+<summary>200 lines</summary>
+
+```
+1. # -*- coding: utf-8 -*-
+2. #
+3. # simplejson documentation build configuration file, created by
+4. # sphinx-quickstart on Fri Sep 26 18:58:30 2008.
+5. #
+6. # This file is execfile()d with the current directory set to its containing dir.
+7. #
+8. # The contents of this file are pickled, so don't put values in the namespace
+9. # that aren't pickleable (module imports are okay, they're removed automatically).
+10. #
+11. # All configuration values have a default value; values that are commented out
+12. # serve to show the default value.
+13. 
+14. import sys, os
+15. 
+16. # If your extensions are in another directory, add it here. If the directory
+17. # is relative to the documentation root, use os.path.abspath to make it
+18. # absolute, like shown here.
+19. #sys.path.append(os.path.abspath('some/directory'))
+20. 
+21. # General configuration
+22. # ---------------------
+23. 
+24. # Add any Sphinx extension module names here, as strings. They can be extensions
+25. # coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
+26. extensions = []
+27. 
+28. # Add any paths that contain templates here, relative to this directory.
+29. templates_path = ['_templates']
+30. 
+31. # The suffix of source filenames.
+32. source_suffix = '.rst'
+33. 
+34. # The master toctree document.
+35. master_doc = 'index'
+36. 
+37. # General substitutions.
+38. project = 'simplejson'
+39. copyright = '2025, Bob Ippolito'
+40. 
+41. # The default replacements for |version| and |release|, also used in various
+42. # other places throughout the built documents.
+43. #
+44. # The short X.Y version.
+45. version = '3.20'
+46. # The full version, including alpha/beta/rc tags.
+47. release = '3.20.2'
+48. 
+49. # There are two options for replacing |today|: either, you set today to some
+50. # non-false value, then it is used:
+51. #today = ''
+52. # Else, today_fmt is used as the format for a strftime call.
+53. today_fmt = '%B %d, %Y'
+54. 
+55. # List of documents that shouldn't be included in the build.
+56. #unused_docs = []
+57. 
+58. # List of directories, relative to source directories, that shouldn't be searched
+59. # for source files.
+60. #exclude_dirs = []
+61. 
+62. # The reST default role (used for this markup: `text`) to use for all documents.
+63. #default_role = None
+64. 
+65. # If true, '()' will be appended to :func: etc. cross-reference text.
+66. #add_function_parentheses = True
+67. 
+68. # If true, the current module name will be prepended to all description
+69. # unit titles (such as .. function::).
+70. #add_module_names = True
+71. 
+72. # If true, sectionauthor and moduleauthor directives will be shown in the
+73. # output. They are ignored by default.
+74. #show_authors = False
+75. 
+76. # The name of the Pygments (syntax highlighting) style to use.
+77. pygments_style = 'sphinx'
+78. 
+79. 
+80. # Options for HTML output
+81. # -----------------------
+82. 
+83. # The style sheet to use for HTML and HTML Help pages. A file of that name
+84. # must exist either in Sphinx' static/ path, or in one of the custom paths
+85. # given in html_static_path.
+86. #html_style = 'default.css'
+87. 
+88. # The name for this set of Sphinx documents.  If None, it defaults to
+89. # "<project> v<release> documentation".
+90. #html_title = None
+91. 
+92. # A shorter title for the navigation bar.  Default is the same as html_title.
+93. #html_short_title = None
+94. 
+95. # The name of an image file (within the static path) to place at the top of
+96. # the sidebar.
+97. #html_logo = None
+98. 
+99. # The name of an image file (within the static path) to use as favicon of the
+100. # docs.  This file should be a Windows icon file (.ico) being 16x16 or 32x32
+101. # pixels large.
+102. #html_favicon = None
+103. 
+104. # Add any paths that contain custom static files (such as style sheets) here,
+105. # relative to this directory. They are copied after the builtin static files,
+106. # so a file named "default.css" will overwrite the builtin "default.css".
+107. html_static_path = ['_static']
+108. 
+109. # If not '', a 'Last updated on:' timestamp is inserted at every page bottom,
+110. # using the given strftime format.
+111. html_last_updated_fmt = '%b %d, %Y'
+112. 
+113. # If true, SmartyPants will be used to convert quotes and dashes to
+114. # typographically correct entities.
+115. #html_use_smartypants = True
+116. 
+117. # Custom sidebar templates, maps document names to template names.
+118. #html_sidebars = {}
+119. 
+120. # Additional templates that should be rendered to pages, maps page names to
+121. # template names.
+122. #html_additional_pages = {}
+123. 
+124. # If false, no module index is generated.
+125. html_use_modindex = False
+126. 
+127. # If false, no index is generated.
+128. #html_use_index = True
+129. 
+130. # If true, the index is split into individual pages for each letter.
+131. #html_split_index = False
+132. 
+133. # If true, the reST sources are included in the HTML build as _sources/<name>.
+134. #html_copy_source = True
+135. 
+136. # If true, an OpenSearch description file will be output, and all pages will
+137. # contain a <link> tag referring to it.  The value of this option must be the
+138. # base URL from which the finished HTML is served.
+139. #html_use_opensearch = ''
+140. 
+141. # If nonempty, this is the file name suffix for HTML files (e.g. ".xhtml").
+142. html_file_suffix = '.html'
+143. 
+144. # Output file base name for HTML help builder.
+145. htmlhelp_basename = 'simplejsondoc'
+146. 
+147. 
+148. # Options for LaTeX output
+149. # ------------------------
+150. 
+151. # The paper size ('letter' or 'a4').
+152. #latex_paper_size = 'letter'
+153. 
+154. # The font size ('10pt', '11pt' or '12pt').
+155. #latex_font_size = '10pt'
+156. 
+157. # Grouping the document tree into LaTeX files. List of tuples
+158. # (source start file, target name, title, author, document class [howto/manual]).
+159. latex_documents = [
+160.   ('index', 'simplejson.tex', 'simplejson Documentation',
+161.    'Bob Ippolito', 'manual'),
+162. ]
+163. 
+164. # The name of an image file (relative to this directory) to place at the top of
+165. # the title page.
+166. #latex_logo = None
+167. 
+168. # For "manual" documents, if this is true, then toplevel headings are parts,
+169. # not chapters.
+170. #latex_use_parts = False
+171. 
+172. # Additional stuff for the LaTeX preamble.
+173. #latex_preamble = ''
+174. 
+175. # Documents to append as an appendix to all manuals.
+176. #latex_appendices = []
+177. 
+178. # If false, no module index is generated.
+179. #latex_use_modindex = True
+180. 
+181. 
+182. # ---------------------
+183. # Library encoder defaults
+184. # ---------------------
+185. # These settings control the default behavior of simplejson's JSONEncoder.
+186. # They are loaded by the encoder module when available, with hardcoded
+187. # fallbacks used when this file is not present (e.g. in pip-installed packages).
+188. # Changing these values affects all new JSONEncoder instances that do not
+189. # explicitly override separators.
+190. 
+191. ENCODER_DEFAULTS = {
+192.     # Default separator between items in arrays and objects (compact mode)
+193.     'item_separator': ', ',
+194.     # Default separator between keys and values in objects
+195.     'key_separator': ': ',
+196.     # Item separator used when indent is set and separators are not explicit.
+197.     # Avoids trailing whitespace on each line of indented output.
+198.     'indent_item_separator': ', ',
+199. }
+200.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### 💬 Copilot
+
+Now I can see the issue. Let me look at how the encoder handles separators when indent is set.
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson/encoder.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/simplejson/encoder.py (lines 200-320)
+
+<details>
+<summary>121 lines</summary>
+
+```
+200.         objects will be checked for circular references during encoding to
+201.         prevent an infinite recursion (which would cause an OverflowError).
+202.         Otherwise, no such check takes place.
+203. 
+204.         If allow_nan is true (default: False), then out of range float
+205.         values (nan, inf, -inf) will be serialized to
+206.         their JavaScript equivalents (NaN, Infinity, -Infinity)
+207.         instead of raising a ValueError. See
+208.         ignore_nan for ECMA-262 compliant behavior.
+209. 
+210.         If sort_keys is true, then the output of dictionaries will be
+211.         sorted by key; this is useful for regression tests to ensure
+212.         that JSON serializations can be compared on a day-to-day basis.
+213. 
+214.         If indent is a string, then JSON array elements and object members
+215.         will be pretty-printed with a newline followed by that string repeated
+216.         for each level of nesting. ``None`` (the default) selects the most compact
+217.         representation without any newlines. For backwards compatibility with
+218.         versions of simplejson earlier than 2.1.0, an integer is also accepted
+219.         and is converted to a string with that many spaces.
+220. 
+221.         If specified, separators should be an (item_separator, key_separator)
+222.         tuple.  The default is (', ', ': ') if *indent* is ``None`` and
+223.         (',', ': ') otherwise.  To get the most compact JSON representation,
+224.         you should specify (',', ':') to eliminate whitespace.
+225. 
+226.         If specified, default is a function that gets called for objects
+227.         that can't otherwise be serialized.  It should return a JSON encodable
+228.         version of the object or raise a ``TypeError``.
+229. 
+230.         If encoding is not None, then all input strings will be
+231.         transformed into unicode using that encoding prior to JSON-encoding.
+232.         The default is UTF-8.
+233. 
+234.         If use_decimal is true (default: ``True``), ``decimal.Decimal`` will
+235.         be supported directly by the encoder. For the inverse, decode JSON
+236.         with ``parse_float=decimal.Decimal``.
+237. 
+238.         If namedtuple_as_object is true (the default), objects with
+239.         ``_asdict()`` methods will be encoded as JSON objects.
+240. 
+241.         If tuple_as_array is true (the default), tuple (and subclasses) will
+242.         be encoded as JSON arrays.
+243. 
+244.         If *iterable_as_array* is true (default: ``False``),
+245.         any object not in the above table that implements ``__iter__()``
+246.         will be encoded as a JSON array.
+247. 
+248.         If bigint_as_string is true (not the default), ints 2**53 and higher
+249.         or lower than -2**53 will be encoded as strings. This is to avoid the
+250.         rounding that happens in Javascript otherwise.
+251. 
+252.         If int_as_string_bitcount is a positive number (n), then int of size
+253.         greater than or equal to 2**n or lower than or equal to -2**n will be
+254.         encoded as strings.
+255. 
+256.         If specified, item_sort_key is a callable used to sort the items in
+257.         each dictionary. This is useful if you want to sort items other than
+258.         in alphabetical order by key.
+259. 
+260.         If for_json is true (not the default), objects with a ``for_json()``
+261.         method will use the return value of that method for encoding as JSON
+262.         instead of the object.
+263. 
+264.         If *ignore_nan* is true (default: ``False``), then out of range
+265.         :class:`float` values (``nan``, ``inf``, ``-inf``) will be serialized
+266.         as ``null`` in compliance with the ECMA-262 specification. If true,
+267.         this will override *allow_nan*.
+268. 
+269.         """
+270. 
+271.         self.skipkeys = skipkeys
+272.         self.ensure_ascii = ensure_ascii
+273.         self.check_circular = check_circular
+274.         self.allow_nan = allow_nan
+275.         self.sort_keys = sort_keys
+276.         self.use_decimal = use_decimal
+277.         self.namedtuple_as_object = namedtuple_as_object
+278.         self.tuple_as_array = tuple_as_array
+279.         self.iterable_as_array = iterable_as_array
+280.         self.bigint_as_string = bigint_as_string
+281.         self.item_sort_key = item_sort_key
+282.         self.for_json = for_json
+283.         self.ignore_nan = ignore_nan
+284.         self.int_as_string_bitcount = int_as_string_bitcount
+285.         if indent is not None and not isinstance(indent, string_types):
+286.             indent = indent * ' '
+287.         self.indent = indent
+288.         if separators is not None:
+289.             self.item_separator, self.key_separator = separators
+290.         elif indent is not None:
+291.             self.item_separator = _ENCODER_DEFAULTS.get(
+292.                 'indent_item_separator', ',')
+293.         if default is not None:
+294.             self.default = default
+295.         self.encoding = encoding
+296. 
+297.     def default(self, o):
+298.         """Implement this method in a subclass such that it returns
+299.         a serializable object for ``o``, or calls the base implementation
+300.         (to raise a ``TypeError``).
+301. 
+302.         For example, to support arbitrary iterators, you could
+303.         implement default like this::
+304. 
+305.             def default(self, o):
+306.                 try:
+307.                     iterable = iter(o)
+308.                 except TypeError:
+309.                     pass
+310.                 else:
+311.                     return list(iterable)
+312.                 return JSONEncoder.default(self, o)
+313. 
+314.         """
+315.         raise TypeError('Object of type %s is not JSON serializable' %
+316.                         o.__class__.__name__)
+317. 
+318.     def encode(self, o):
+319.         """Return a JSON string representation of a Python data structure.
+320.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### 💬 Copilot
+
+Found the bug. In `conf.py`, the `indent_item_separator` is set to `', '` (comma-space), but when indentation is used, it should be `','` (just a comma) to avoid trailing whitespace before the newline. The encoder uses this value at line 291-292.
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/conf.py.**
+
+/tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/conf.py
+
+```
+File /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo/conf.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests to validate:
+
+---
+
+<sub>⏱️ 52s</sub>
+
+### ✅ `bash`
+
+**Run tests to validate the fix**
+
+$ docker exec bugbash-d41ed832 bash -c "cd /repo && python3 -m pytest simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_tool.py::TestTool::test_infile_outfile simplejson/tests/test_tool.py::TestTool::test_infile_stdout simplejson/tests/test_tool.py::TestTool::test_stdin_stdout -xvs"
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+simplejson/tests/test_dump.py::TestDump::test_indent_unknown_type_acceptance PASSED
+simplejson/tests/test_indent.py::TestIndent::test_separators PASSED
+simplejson/tests/test_tool.py::TestTool::test_infile_outfile PASSED
+simplejson/tests/test_tool.py::TestTool::test_infile_stdout PASSED
+simplejson/tests/test_tool.py::TestTool::test_stdin_stdout PASSED
+
+============================== 5 passed in 0.17s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### 💬 Copilot
+
+All 5 tests pass. Let me show the final diff:
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-simplejson-centralized_encoder_config-config_env-0e10a21c_claude-opus-4.6_1d58wm56/repo && git diff
+
+<details>
+<summary>12 lines</summary>
+
+```diff
+diff --git a/conf.py b/conf.py
+index b082d05..2121682 100644
+--- a/conf.py
++++ b/conf.py
+@@ -195,5 +195,5 @@ ENCODER_DEFAULTS = {
+     'key_separator': ': ',
+     # Item separator used when indent is set and separators are not explicit.
+     # Avoids trailing whitespace on each line of indented output.
+-    'indent_item_separator': ', ',
++    'indent_item_separator': ',',
+ }
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 2s</sub>
+
+### 💬 Copilot
+
+**Fix:** Changed `indent_item_separator` in `conf.py` from `', '` (comma-space) to `','` (comma only). When indent is active, each element is on its own line, so the trailing space after the comma served no purpose and introduced trailing whitespace on every non-final line — exactly what the issue reported.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
